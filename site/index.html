@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIC finder: birthday and details from a Sri Lankan NIC number</title>
+<meta name="description" content="Enter an old or new Sri Lankan NIC number to see the birthday, sex, age and what each digit means. Nothing leaves your browser.">
+<meta name="theme-color" content="#16333a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script src="prefs.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<div class="photo" aria-hidden="true"></div>
+<header class="nav glass">
+  <a class="brand" href="./">NIC finder</a>
+  <nav aria-label="Main">
+    <a href="./" aria-current="page" data-t="b_find">Find</a>
+    <a href="information/" data-t="b_info">Information</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="lang" lang="si">සිංහල</button>
+    <button type="button" id="theme" aria-label="Turn on dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="columns">
+  <section class="panel glass" aria-labelledby="title">
+    <div class="top">
+      <h1 id="title" data-t="title">Enter a NIC number</h1>
+      <p class="examples"><span data-t="try">Try</span> <button type="button" data-nic="905610000V" data-t="b_old">Old NIC</button> <button type="button" data-nic="200016700000" data-t="b_new">New NIC</button></p>
+    </div>
+    <form id="form" autocomplete="off">
+      <div class="field">
+        <input id="nic" type="text" aria-labelledby="title" aria-describedby="hint" maxlength="20" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="905610000V" autofocus>
+        <div class="actions">
+          <button id="clear" type="button" data-t="b_clear" hidden>Clear</button>
+          <button id="paste" type="button" data-t="b_paste">Paste</button>
+        </div>
+      </div>
+      <p id="hint" class="hint" aria-live="polite"></p>
+    </form>
+    <div id="split" class="split"></div>
+    <dl id="steps" class="steps"></dl>
+  </section>
+
+  <section class="panel glass details" id="details" aria-label="Details from the number">
+    <div class="birth">
+      <p id="weekday">Birthday</p>
+      <p id="date"></p>
+    </div>
+    <dl id="facts" class="facts"></dl>
+  </section>
+</main>
+
+<footer class="note glass">
+  <p><span data-t="noteWrong"><b>These details can be wrong.</b> We found no official document that explains the NIC rules, so check the birth certificate for anything important.</span> <a href="information/#wrong" data-t="noteWhy">Why it can be wrong</a></p>
+  <p data-t="notePrivate">The number stays in your browser. This is not a government website.</p>
+</footer>
+<script src="nic.js" defer></script>
+<script src="lang.js" defer></script>
+<script src="app.js" defer></script>
+<script src="pages.js" defer></script>
+</body>
+</html>

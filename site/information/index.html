@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Sri Lankan NIC number works | NIC finder</title>
+<meta name="description" content="How the birthday, sex and other details are stored in old and new Sri Lankan NIC numbers, with a worked example.">
+<meta name="theme-color" content="#16333a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../prefs.js"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="info">
+<div class="photo" aria-hidden="true"></div>
+<header class="nav glass">
+  <a class="brand" href="../">NIC finder</a>
+  <nav aria-label="Main">
+    <a href="../" data-t="b_find">Find</a>
+    <a href="../information/" aria-current="page" data-t="b_info">Information</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="lang" lang="si">සිංහල</button>
+    <button type="button" id="theme" aria-label="Turn on dark mode">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="article glass">
+  <h1 data-t="i_title">How the number works</h1>
+  <div class="text">
+    <section>
+      <p data-t="i_intro">A NIC number stores the birthday as a year and a day number. Day 1 is 1 January. For women, 500 is added to the day number, so 061 is a man born on 1 March and 561 is a woman born on the same day.</p>
+      <h2 data-t="i_parts">What each part means</h2>
+      <table>
+        <thead><tr><th scope="col" data-t="i_part">Part</th><th scope="col" data-t="b_old">Old NIC</th><th scope="col" data-t="b_new">New NIC</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="year" data-t="p_year">Birth year</th><td data-t="i_2">2 digits</td><td data-t="i_4">4 digits</td></tr>
+          <tr><th scope="row" class="day" data-t="i_dayrow">Day and sex</th><td data-t="i_3">3 digits</td><td data-t="i_3">3 digits</td></tr>
+          <tr><th scope="row" class="serial" data-t="p_serial">Serial number</th><td data-t="i_3">3 digits</td><td data-t="i_4">4 digits</td></tr>
+          <tr><th scope="row" class="check" data-t="p_check">Check digit</th><td data-t="i_1">1 digit</td><td data-t="i_1">1 digit</td></tr>
+          <tr><th scope="row" class="letter" data-t="p_letter">Letter</th><td data-t="i_vx">V or X</td><td data-t="none">None</td></tr>
+        </tbody>
+      </table>
+      <p data-t="i_since">The 12-digit number has been used since 2016. On an old card, V means the person could vote when the card was issued, and X means they could not.</p>
+      <h2 data-t="i_example">A worked example: 905610000V</h2>
+      <ol>
+        <li data-t="i_ex1"><b class="year">90</b> is the birth year, 1990.</li>
+        <li data-t="i_ex2"><b class="day">561</b> is above 500, so this is a woman. Take away 500 and the day number is 61.</li>
+        <li data-t="i_ex3">January has 31 days and February is counted as 29. That makes 60, so day 61 is 1 March.</li>
+        <li data-t="i_ex4"><b class="serial">000</b> is the serial number, <b class="check">0</b> is the check digit and <b class="letter">V</b> means she could vote.</li>
+      </ol>
+    </section>
+    <section>
+      <h2 id="wrong" data-t="i_wrong">Why the details can be wrong</h2>
+      <ul>
+        <li data-t="i_w1">We found no official document that explains the rules. They come from a converter on a Sri Lankan government website and from numbers other developers checked against a government gazette.</li>
+        <li data-t="i_w2">The formula for the check digit is not public. A typing mistake can still look like a real number and show another person's birthday.</li>
+        <li data-t="i_w3">A card may have been issued with a wrong birth date. The number then repeats that mistake.</li>
+      </ul>
+      <p data-t="i_trust">If the birthday here is different from the birth certificate, trust the birth certificate. A number that reads correctly here is not proof that the card is real.</p>
+      <h2 data-t="i_off">Why some websites are one day off</h2>
+      <p data-t="i_offText">NIC numbers count February as 29 days in every year, even when it has 28. A website that uses the normal calendar gets most birthdays after February wrong by one day in those years. This one counts it the NIC way.</p>
+      <h2 data-t="i_not">What the number does not contain</h2>
+      <p data-t="i_notText">It has no name, address, district or date of issue.</p>
+    </section>
+    <section class="sources">
+      <h2 data-t="i_sources">Sources</h2>
+      <ul>
+        <li><a href="https://apps.matale.dist.gov.lk/officetools/nic-converter/index.html" target="_blank" rel="noopener noreferrer" lang="en">Sri Lankan NIC Converter, Matale District</a> <span data-t="i_s1">A government website for the Matale district. Its code counts February as 29 days and reads day numbers above 500 as female. This is our main source for the calculation.</span></li>
+        <li><a href="https://github.com/mmsalmanfaris/lanka-validations/pull/49" target="_blank" rel="noopener noreferrer" lang="en">lanka-validations, pull request 49</a> <span data-t="i_s2">A developer compared NIC numbers with the birth dates printed in Gazette Extraordinary No. 2520/02 of 21 December 2026. Of 112 people born after February in a year without a leap day, 107 have numbers that count February as 29 days.</span></li>
+        <li><a href="https://github.com/harindujayakody/nic-information-finder/pull/10" target="_blank" rel="noopener noreferrer" lang="en">nic-information-finder, pull request 10</a> <span data-t="i_s3">A fix for another NIC website that explains why day 60 is 29 February and day 61 is 1 March.</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/National_identity_card_(Sri_Lanka)" target="_blank" rel="noopener noreferrer" lang="en">National identity card (Sri Lanka), Wikipedia</a> <span data-t="i_s4">The parts of old and new numbers, the meaning of V and X, and the change in 2016.</span></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer class="note glass">
+  <p data-t="notePrivate">The number stays in your browser. This is not a government website.</p>
+</footer>
+<script src="../nic.js" defer></script>
+<script src="../lang.js" defer></script>
+<script src="../app.js" defer></script>
+<script src="../pages.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Local only: original pictures, server settings, screenshot helpers
+art/
+tools/
+nginx-nic.conf
